@@ -1,11 +1,8 @@
-import { ThemeProvider } from '@mui/material';
 import { screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';
 import { type UserEvent } from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { type ReactElement } from 'react';
-import { Provider } from 'react-redux';
 import { type Mock } from 'vitest';
-import { theme } from '@/app/theme';
 import {
   productModel,
   type SuggestProductNutritionRequest,
@@ -14,6 +11,7 @@ import {
 import { API_URL } from '@/shared/config';
 import { type SelectOption } from '@/shared/types';
 import { server } from '@tests/mockApi/server';
+import { TestProvider } from '@tests/render';
 import { WithTriggerButton } from '@tests/sideEffects';
 import { configureStore } from '@tests/store';
 import { ProductInputDialog } from './ProductInputDialog';
@@ -36,25 +34,23 @@ class ProductInputDialogBuilder {
 
   please(): ReactElement {
     return (
-      <Provider store={configureStore()}>
-        <ThemeProvider theme={theme}>
-          <WithTriggerButton label="Open">
-            {({ active, onTriggerClick }) => (
-              <ProductInputDialog
-                opened={active}
-                title="Product"
-                submitText="Submit"
-                isLoading={false}
-                categories={this._categories}
-                categoriesLoading={false}
-                productFormValues={this._product}
-                onSubmit={this._onSubmitMock}
-                onClose={onTriggerClick}
-              />
-            )}
-          </WithTriggerButton>
-        </ThemeProvider>
-      </Provider>
+      <TestProvider store={configureStore()}>
+        <WithTriggerButton label="Open">
+          {({ active, onTriggerClick }) => (
+            <ProductInputDialog
+              opened={active}
+              title="Product"
+              submitText="Submit"
+              isLoading={false}
+              categories={this._categories}
+              categoriesLoading={false}
+              productFormValues={this._product}
+              onSubmit={this._onSubmitMock}
+              onClose={onTriggerClick}
+            />
+          )}
+        </WithTriggerButton>
+      </TestProvider>
     );
   }
 

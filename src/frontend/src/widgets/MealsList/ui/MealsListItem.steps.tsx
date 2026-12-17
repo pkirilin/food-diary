@@ -1,7 +1,7 @@
 import { render, screen, waitFor, waitForElementToBeRemoved, within } from '@testing-library/react';
 import { type UserEvent } from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
 import { type noteModel } from '@/entities/note';
+import { TestProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { MealsListItem } from './MealsListItem';
 
@@ -14,9 +14,9 @@ export const givenMealsListItem = ({ mealType }: GivenMealsListItemArgs): void =
   const date = '2023-10-19';
 
   render(
-    <RootProvider store={store}>
+    <TestProvider store={store}>
       <MealsListItem date={date} mealType={mealType} onOpenLogFood={() => {}} />
-    </RootProvider>,
+    </TestProvider>,
   );
 };
 

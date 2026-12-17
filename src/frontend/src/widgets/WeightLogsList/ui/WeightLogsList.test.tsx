@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
 import { dateLib } from '@/shared/lib';
+import { TestProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { WeightLogsList } from './WeightLogsList';
 
@@ -15,9 +15,9 @@ test('I can log my current weight', async () => {
   vi.spyOn(dateLib, 'getCurrentDate').mockReturnValue(new Date('2022-01-30'));
 
   render(
-    <RootProvider store={store}>
+    <TestProvider store={store}>
       <WeightLogsList weightLogsRequest={{ from: '2022-01-01', to: '2022-01-31' }} />
-    </RootProvider>,
+    </TestProvider>,
   );
 
   await user.click(screen.getByRole('button', { name: /log weight/i }));

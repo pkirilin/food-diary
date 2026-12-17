@@ -1,7 +1,7 @@
 import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
 import { imageLib } from '@/shared/lib';
+import { TestProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { UploadImagesButton } from './UploadImagesButton';
 
@@ -32,9 +32,9 @@ test('should create the viewer url from the original file, not the resized copy'
   const createObjectURL = vi.spyOn(URL, 'createObjectURL');
 
   const { container } = render(
-    <RootProvider store={store}>
+    <TestProvider store={store}>
       <UploadImagesButton />
-    </RootProvider>,
+    </TestProvider>,
   );
 
   const file = new File(['original'], 'photo.jpg', { type: 'image/jpeg' });
@@ -64,9 +64,9 @@ test('should not create viewer urls when one of the uploaded files fails to resi
   const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
   const { container } = render(
-    <RootProvider store={store}>
+    <TestProvider store={store}>
       <UploadImagesButton />
-    </RootProvider>,
+    </TestProvider>,
   );
 
   const input = getFileInput(container);

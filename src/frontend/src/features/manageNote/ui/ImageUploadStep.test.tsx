@@ -1,11 +1,11 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type Mock } from 'vitest';
-import { RootProvider } from '@/app/RootProvider';
 import { type RecognizeNoteItem } from '@/entities/note';
 import { type OnSubmitProductFn, type productModel } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
 import { type SelectOption } from '@/shared/types';
+import { TestProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { actions } from '../model';
 import { ImageUploadStep } from './ImageUploadStep';
@@ -41,12 +41,12 @@ const renderStep = (
   store.dispatch(actions.noteRecognitionSucceded({ notes: suggestions }));
 
   render(
-    <RootProvider store={store}>
+    <TestProvider store={store}>
       <ImageUploadStep images={images} onSubmitProduct={onSubmitProduct} />
       <button type="submit" form="product-form">
         Add
       </button>
-    </RootProvider>,
+    </TestProvider>,
   );
 
   return { onSubmitProduct };

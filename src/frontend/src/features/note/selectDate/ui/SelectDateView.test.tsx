@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
+import { TestProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { SelectDateView, type OnSubmitDateFn } from './SelectDateView';
 
@@ -11,9 +11,9 @@ const renderSelectDate = (currentDate = OCT_19_2023) => {
   const onSubmitDate = vi.fn<OnSubmitDateFn>();
 
   render(
-    <RootProvider store={configureStore()}>
+    <TestProvider store={configureStore()}>
       <SelectDateView currentDate={currentDate} onSubmitDate={onSubmitDate} />
-    </RootProvider>,
+    </TestProvider>,
   );
 
   return { user, onSubmitDate };
