@@ -1,9 +1,9 @@
 import EditIcon from '@mui/icons-material/Edit';
 import { Checkbox, IconButton, TableCell, TableRow, Tooltip } from '@mui/material';
 import { type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { type Product, productLib, productModel } from '@/entities/product';
 import { EditProduct } from '@/features/product/addEdit';
+import { useAppDispatch } from '@/shared/store';
 
 interface ProductsTableRowProps {
   product: Product;

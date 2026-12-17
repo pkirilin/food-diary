@@ -2,9 +2,9 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { HttpResponse, http } from 'msw';
 import { type FC, useState } from 'react';
-import { type AppStore } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { API_URL } from '@/shared/config';
+import { type AppStore } from '@/shared/store';
 import { captureFocusDuring } from '@tests/lib';
 import { server } from '@tests/mockApi/server';
 import { render } from '@tests/render';

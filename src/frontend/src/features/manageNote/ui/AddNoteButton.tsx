@@ -1,7 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
 import { type MouseEventHandler, type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { noteApi, noteLib, noteModel } from '@/entities/note';
+import { useAppDispatch } from '@/shared/store';
 import { Button } from '@/shared/ui';
 import { actions } from '../model';
 import { NoteInputDialog } from './NoteInputDialog';

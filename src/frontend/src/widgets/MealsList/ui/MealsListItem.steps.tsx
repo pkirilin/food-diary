@@ -1,8 +1,8 @@
 import { render, screen, waitFor, waitForElementToBeRemoved, within } from '@testing-library/react';
 import { type UserEvent } from '@testing-library/user-event';
 import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
 import { type noteModel } from '@/entities/note';
+import { configureStore } from '@tests/store';
 import { MealsListItem } from './MealsListItem';
 
 interface GivenMealsListItemArgs {

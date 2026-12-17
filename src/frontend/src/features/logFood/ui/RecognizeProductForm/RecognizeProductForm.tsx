@@ -1,6 +1,6 @@
 import { Alert, AlertTitle, Button, Skeleton, Stack } from '@mui/material';
 import { type FC, useState } from 'react';
-import { useAppSelector } from '@/app/store';
+import { useAppSelector } from '@/shared/store';
 import { ImagePreviewList } from '@/shared/ui';
 import { useRecognizeProduct } from '../../lib/useRecognizeProduct';
 import { selectors } from '../../model';

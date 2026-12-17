@@ -1,12 +1,14 @@
 import { TablePagination } from '@mui/material';
 import { type FC } from 'react';
 import { useDispatch } from 'react-redux';
-import { useAppSelector } from '@/app/store';
 import { productLib, productModel } from '@/entities/product';
+import { useAppSelector } from '@/shared/store';
 
 const ProductsTablePagination: FC = () => {
   const products = productLib.useProducts();
-  const { pageNumber, pageSize } = useAppSelector(state => state.products.filter);
+  const { pageNumber, pageSize } = useAppSelector(
+    state => productModel.selectProducts(state).filter,
+  );
   const dispatch = useDispatch();
 
   function handleChangePage(

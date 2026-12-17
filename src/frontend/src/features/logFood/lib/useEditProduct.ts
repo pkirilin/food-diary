@@ -1,8 +1,8 @@
-import { useAppDispatch } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { productApi, type ProductFormServerErrors, type productModel } from '@/entities/product';
 import { type ClientError } from '@/shared/api';
 import { releaseSoftKeyboardHold } from '@/shared/lib';
+import { useAppDispatch } from '@/shared/store';
 import { toMealDraftProductFromForm, toEditProductRequest } from './mapping';
 import { useProductFormErrors } from './useProductFormErrors';
 

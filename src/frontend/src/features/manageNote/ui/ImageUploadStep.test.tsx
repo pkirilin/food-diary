@@ -2,11 +2,11 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type Mock } from 'vitest';
 import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
 import { type RecognizeNoteItem } from '@/entities/note';
 import { type OnSubmitProductFn, type productModel } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
 import { type SelectOption } from '@/shared/types';
+import { configureStore } from '@tests/store';
 import { actions } from '../model';
 import { ImageUploadStep } from './ImageUploadStep';
 

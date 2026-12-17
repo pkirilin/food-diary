@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
 import { type SelectOption } from '@/shared/types';
+import { configureStore } from '@tests/store';
 import { type ProductFormValues } from '../model';
 import { ProductForm } from './ProductForm';
 

@@ -1,13 +1,13 @@
 import { type FC, type ReactElement } from 'react';
-import { useAppDispatch, useAppSelector } from '@/app/store';
 import { categoryLib } from '@/entities/category';
 import { type noteModel, type NoteItem } from '@/entities/note';
 import { ProductForm } from '@/entities/product';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { Button, Dialog } from '@/shared/ui';
 import { useLoadProductForEdit } from '../lib/useLoadProductForEdit';
 import { useSubmitNote } from '../lib/useSubmitNote';
 import { useSubmitProduct } from '../lib/useSubmitProduct';
-import { actions, selectors } from '../model';
+import { actions, selectors, selectManageNote } from '../model';
 import { ImageUploadStep } from './ImageUploadStep';
 import { NoteForm } from './NoteForm';
 import { ProductSearch } from './ProductSearch';
@@ -26,9 +26,9 @@ export const NoteInputDialog: FC<Props> = ({ date, mealType, note }) => {
   const activeScreen = useAppSelector(selectors.activeScreen);
   const dialogTitle = useAppSelector(selectors.dialogTitle);
   const submitText = useAppSelector(selectors.submitText);
-  const submitDisabled = useAppSelector(state => state.manageNote.submitDisabled);
-  const isSubmitting = useAppSelector(state => state.manageNote.isSubmitting);
-  const isLoading = useAppSelector(state => state.manageNote.isLoading);
+  const submitDisabled = useAppSelector(state => selectManageNote(state).submitDisabled);
+  const isSubmitting = useAppSelector(state => selectManageNote(state).isSubmitting);
+  const isLoading = useAppSelector(state => selectManageNote(state).isLoading);
   const dispatch = useAppDispatch();
 
   const handleSubmitNote = useSubmitNote(date);

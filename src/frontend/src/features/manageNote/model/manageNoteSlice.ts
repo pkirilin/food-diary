@@ -1,9 +1,10 @@
-import { type PayloadAction, createSlice, createSelector } from '@reduxjs/toolkit';
+import { type PayloadAction, createSlice, createSelector, type WithSlice } from '@reduxjs/toolkit';
 import { type NoteItem, noteLib, noteModel, type RecognizeNoteResponse } from '@/entities/note';
 import { type productModel } from '@/entities/product';
 import { productApi } from '@/entities/product/api';
 import { type ClientError } from '@/shared/api';
 import { type imageLib } from '@/shared/lib';
+import { rootReducer } from '@/shared/store/rootReducer';
 import { type NoteFormValuesProduct, type NoteFormValues } from './noteSchema';
 import { type NoteRecognitionState, type ManageNoteScreenState } from './types';
 
@@ -28,7 +29,7 @@ export const initialState: ManageNoteState = {
   },
 };
 
-export const manageNoteSlice = createSlice({
+const slice = createSlice({
   name: 'manageNote',
   initialState,
   selectors: {
@@ -196,3 +197,9 @@ export const manageNoteSlice = createSlice({
         state.isLoading = false;
       }),
 });
+
+declare module '@/shared/store/rootReducer' {
+  interface LazyLoadedSlices extends WithSlice<typeof slice> {}
+}
+
+export const manageNoteSlice = slice.injectInto(rootReducer);

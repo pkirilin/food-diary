@@ -9,16 +9,18 @@ import {
   type MouseEventHandler,
 } from 'react';
 import { useDebounce } from 'use-debounce';
-import { useAppDispatch, useAppSelector } from '@/app/store';
 import { productModel } from '@/entities/product';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import * as styles from '../styles';
 
 const DEBOUNCE_QUERY_DELAY = 500;
 const DEBOUNCE_QUERY_LENGTH_THRESHOLD = 3;
 
 export const SearchByName: FC = () => {
-  const filterQuery = useAppSelector(state => state.products.filter.productSearchName ?? '');
-  const filterChanged = useAppSelector(state => state.products.filter.changed);
+  const filterQuery = useAppSelector(
+    state => productModel.selectProducts(state).filter.productSearchName ?? '',
+  );
+  const filterChanged = useAppSelector(state => productModel.selectProducts(state).filter.changed);
   const [query, setQuery] = useState(filterQuery);
   const [queryTouched, setQueryTouched] = useState(false);
   const [debouncedQuery] = useDebounce(query, DEBOUNCE_QUERY_DELAY);

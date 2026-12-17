@@ -1,8 +1,8 @@
 import { render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
 import { imageLib } from '@/shared/lib';
+import { configureStore } from '@tests/store';
 import { UploadImagesButton } from './UploadImagesButton';
 
 vi.mock('../lib/useRecognizeNotes', () => ({
@@ -77,6 +77,6 @@ test('should not create viewer urls when one of the uploaded files fails to resi
     expect(input.value).toBe('');
   });
   expect(createObjectURL).not.toHaveBeenCalled();
-  expect(store.getState().manageNote.images).toHaveLength(0);
+  expect(store.getState().manageNote?.images).toHaveLength(0);
   expect(consoleError).toHaveBeenCalledWith('Failed to upload images: ', expect.any(Error));
 });

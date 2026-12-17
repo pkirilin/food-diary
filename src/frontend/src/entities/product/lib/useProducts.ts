@@ -1,10 +1,8 @@
 import { createDraftSafeSelector, createSelector } from '@reduxjs/toolkit';
-import { type RootState, useAppSelector } from '@/app/store';
 import { type Product, productApi } from '@/entities/product';
-import { type ProductsState } from '../model';
+import { useAppSelector } from '@/shared/store';
+import { selectProducts } from '../model';
 import { mapToGetProductsRequest } from './mapping';
-
-const selectProducts = (state: RootState): ProductsState => state.products;
 
 const selectProductsFilter = createDraftSafeSelector(selectProducts, products => products.filter);
 

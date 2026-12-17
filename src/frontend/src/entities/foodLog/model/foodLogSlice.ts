@@ -1,4 +1,5 @@
-import { type PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { type PayloadAction, createSlice, type WithSlice } from '@reduxjs/toolkit';
+import { rootReducer } from '@/shared/store/rootReducer';
 import { calculateNutritionValues } from './foodLog';
 import {
   type MealDraft,
@@ -33,7 +34,7 @@ const findFoodLog = (
 ): MealDraftFoodLog | undefined =>
   mealDraft?.foodLogs.find(({ product }) => product.id === productId);
 
-export const foodLogSlice = createSlice({
+const slice = createSlice({
   name: 'foodLog',
   initialState,
   selectors: {
@@ -87,3 +88,9 @@ export const foodLogSlice = createSlice({
     },
   },
 });
+
+declare module '@/shared/store/rootReducer' {
+  interface LazyLoadedSlices extends WithSlice<typeof slice> {}
+}
+
+export const foodLogSlice = slice.injectInto(rootReducer);

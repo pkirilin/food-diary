@@ -5,7 +5,6 @@ import { http, HttpResponse } from 'msw';
 import { type ReactElement } from 'react';
 import { Provider } from 'react-redux';
 import { type Mock } from 'vitest';
-import { configureStore } from '@/app/store';
 import { theme } from '@/app/theme';
 import {
   productModel,
@@ -16,6 +15,7 @@ import { API_URL } from '@/shared/config';
 import { type SelectOption } from '@/shared/types';
 import { server } from '@tests/mockApi/server';
 import { WithTriggerButton } from '@tests/sideEffects';
+import { configureStore } from '@tests/store';
 import { ProductInputDialog } from './ProductInputDialog';
 
 const NUTRITION_SUGGESTIONS_URL = `${API_URL}/api/v1/products/nutrition/suggestions`;

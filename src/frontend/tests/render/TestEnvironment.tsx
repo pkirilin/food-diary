@@ -1,6 +1,6 @@
 import { type PropsWithChildren, type FC, useEffect } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { productModel } from '@/entities/product';
+import { useAppDispatch } from '@/shared/store';
 
 interface TestEnvironmentProps {
   pageSizeOverride?: number;

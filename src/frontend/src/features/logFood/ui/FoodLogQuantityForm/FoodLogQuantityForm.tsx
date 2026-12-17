@@ -12,10 +12,10 @@ import {
 import { type FC } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
-import { useAppDispatch } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { MissingNutritionValuesAlert, productModel } from '@/entities/product';
 import { holdSoftKeyboardForNextField, quantitySchema } from '@/shared/lib';
+import { useAppDispatch } from '@/shared/store';
 
 const quantityFormSchema = z.object({ quantity: quantitySchema });
 

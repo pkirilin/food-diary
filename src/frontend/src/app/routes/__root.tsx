@@ -1,7 +1,7 @@
 import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 import { ROUTER_DEVTOOLS_ENABLED } from '@/shared/config';
-import { type AppStore } from '../store';
+import { type AppStore } from '@/shared/store';
 import { ErrorLayout, NotFoundPage } from '../ui';
 
 interface RouterContext {
