@@ -9,6 +9,17 @@ import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import testingLibrary from 'eslint-plugin-testing-library';
 import tseslint from 'typescript-eslint';
 
+import { createFsdZones } from './fsdBoundaries.js';
+
+const fsdZones = createFsdZones(import.meta.dirname);
+const testSupportFiles = [
+  '**/*.test.ts',
+  '**/*.test.tsx',
+  '**/*.fixture.tsx',
+  '**/*.steps.tsx',
+  'tests/**',
+];
+
 export default defineConfig([
   globalIgnores([
     '.yarn',
@@ -37,7 +48,9 @@ export default defineConfig([
       },
     },
     settings: {
-      'import-x/resolver-next': [createTypeScriptImportResolver()],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({ project: `${import.meta.dirname}/tsconfig.json` }),
+      ],
     },
     rules: {
       'no-console': 'warn',
@@ -70,6 +83,7 @@ export default defineConfig([
       '@typescript-eslint/no-unsafe-argument': 'off',
       '@typescript-eslint/no-invalid-void-type': 'off',
       '@typescript-eslint/no-empty-object-type': ['error', { allowWithName: '^LazyLoadedSlices$' }],
+      'import-x/no-restricted-paths': ['error', { basePath: import.meta.dirname, zones: fsdZones }],
       'import-x/order': [
         'error',
         {
@@ -102,6 +116,28 @@ export default defineConfig([
   },
 
   {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    ignores: testSupportFiles,
+    rules: {
+      'import-x/no-restricted-paths': [
+        'error',
+        {
+          basePath: import.meta.dirname,
+          zones: [
+            ...fsdZones,
+            {
+              target: './src',
+              from: './tests',
+              except: ['./mockApi'],
+              message: 'Production code cannot import test-only support.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  {
     files: ['src/app/routes/**'],
     rules: {
       '@typescript-eslint/only-throw-error': [
@@ -114,7 +150,7 @@ export default defineConfig([
   },
 
   {
-    files: ['**/*.test.ts', '**/*.test.tsx', '**/*.fixture.tsx', '**/*.steps.tsx', 'tests/**'],
+    files: testSupportFiles,
     // @mswjs/data query names (findFirst, findById) collide with testing-library's
     // findBy* async-query detection.
     ignores: ['tests/mockApi/**'],
