@@ -4,7 +4,7 @@
 
 **Category:** enhancement
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 **What to build:** FSD import rules exist only as prose. Nothing checks them, so every implementer and reviewer verifies imports by hand. Turn them into `import-x/no-restricted-paths` zones in `src/frontend/eslint.config.js` (`eslint-plugin-import-x` is already configured), so `yarn lint`, and the CI job that runs it, fails on a violation.
 
@@ -78,16 +78,16 @@ Reference: [Redux Toolkit `combineSlices`](https://redux-toolkit.js.org/api/comb
 
 ## Acceptance criteria
 
-- [ ] `yarn lint` rejects upward imports, sibling-slice imports including nested siblings, imports of other entities from `foodLog`, and imports of `foodLog` or `logFood` from `manageNote`
-- [ ] A slice importing itself through its `@/` alias stays allowed
-- [ ] Every existing violation is fixed, including test/support imports; no store, test or legacy boundary exceptions remain
-- [ ] Shared owns the root reducer, factory, central types and typed hooks; entities/features register their own slices without upward imports from shared
-- [ ] App/test startup registers required slices before store creation and supplies feature middleware in the existing order
-- [ ] Injected selectors handle optional state safely; fresh stores have the expected initial branches and independent state
-- [ ] Central test-support APIs remain usable by colocated tests but not by production code; browser MSW/fake-auth support still works
-- [ ] Automated regression tests cover forbidden and allowed edges, the supported import forms, and newly added slices
-- [ ] `yarn lint`, `yarn build` and `yarn test --run --reporter=verbose` pass without new warnings or changed user-visible behavior
-- [ ] `AGENTS.md` points to the enforced policy, frontend guidance states slice/group conventions and tool limits, and ADR-0007's legacy Note-dependency note reflects its removal without erasing the original decision
+- [x] `yarn lint` rejects upward imports, sibling-slice imports including nested siblings, imports of other entities from `foodLog`, and imports of `foodLog` or `logFood` from `manageNote`
+- [x] A slice importing itself through its `@/` alias stays allowed
+- [x] Every existing violation is fixed, including test/support imports; no store, test or legacy boundary exceptions remain
+- [x] Shared owns the root reducer, factory, central types and typed hooks; entities/features register their own slices without upward imports from shared
+- [x] App/test startup registers required slices before store creation and supplies feature middleware in the existing order
+- [x] Injected selectors handle optional state safely; fresh stores have the expected initial branches and independent state
+- [x] Central test-support APIs remain usable by colocated tests but not by production code; browser MSW/fake-auth support still works
+- [x] Automated regression tests cover forbidden and allowed edges, the supported import forms, and newly added slices
+- [x] `yarn lint`, `yarn build` and `yarn test --run --reporter=verbose` pass without new warnings or changed user-visible behavior
+- [x] `AGENTS.md` points to the enforced policy, frontend guidance states slice/group conventions and tool limits, and ADR-0007's legacy Note-dependency note reflects its removal without erasing the original decision
 
 ## Comments
 
@@ -134,20 +134,20 @@ Inspection of installed Redux Toolkit 2.12.0 confirmed the requested injection i
 
 **Acceptance criteria:**
 
-- [ ] Regression cases assert the boundary rule's own diagnostics for upward dependencies, sibling slices and nested siblings, other-entity imports from `foodLog`, and `foodLog`/`logFood` imports from `manageNote`.
-- [ ] Allowed-case tests verify downward dependencies, same-slice relative and alias imports, app/shared segment imports, central test-support use by colocated tests, and existing browser-mock integration.
-- [ ] Coverage includes resolved aliases and relative specifiers, normal and side-effect imports, type-only imports, source-bearing re-exports, literal dynamic imports and literal `require`.
-- [ ] Adding a new slice inherits the policy without adding it to a manually enumerated slice-zone roster; established grouping directories retain their separate child-slice boundaries.
-- [ ] Colocated tests/fixtures are checked normally. Production imports of rendering/store-test APIs are rejected, without a blanket ban on runtime mock APIs.
-- [ ] The current violation inventory is empty after dependency repairs. There are no architectural exceptions or boundary-rule suppressions.
-- [ ] Shared exports the factory, root reducer, central types and typed hooks without upward imports. Each existing domain slice supplies its own registration and type augmentation.
-- [ ] Application/test startup registers all required slices before store creation; initial state retains its existing keys and defaults, independent of route import timing or test order.
-- [ ] Injected selectors read absent branches safely, and current/previous-state listeners preserve cleanup behavior. Central typed hooks and thunk result/error/cancellation typing remain usable without unsafe assertions.
-- [ ] Fresh stores have independent state. Injection-specific tests use isolated reducer registries rather than polluting subsequent application tests.
-- [ ] Feature middleware comes from app/test startup and retains its existing order before defaults/API middleware. No shared application singleton is constructed during registration and no dynamic middleware registry is introduced.
-- [ ] Store composition/state, selectors, thunk return/error handling, fake-auth updates, cancellation, product editing/logging flows and timing-sensitive test assertions retain their behavior and type safety.
-- [ ] Frontend lint, build and the verbose non-watch test suite pass; new React warnings or other unexpected stderr are fixed.
-- [ ] Agent guidance points to the lint-enforced policy; frontend guidance explains slice/group conventions, store registration/startup and rule limits. The legacy Note-dependency note in ADR-0007 is updated to reflect its removal while preserving the original decision's history.
+- [x] Regression cases assert the boundary rule's own diagnostics for upward dependencies, sibling slices and nested siblings, other-entity imports from `foodLog`, and `foodLog`/`logFood` imports from `manageNote`.
+- [x] Allowed-case tests verify downward dependencies, same-slice relative and alias imports, app/shared segment imports, central test-support use by colocated tests, and existing browser-mock integration.
+- [x] Coverage includes resolved aliases and relative specifiers, normal and side-effect imports, type-only imports, source-bearing re-exports, literal dynamic imports and literal `require`.
+- [x] Adding a new slice inherits the policy without adding it to a manually enumerated slice-zone roster; established grouping directories retain their separate child-slice boundaries.
+- [x] Colocated tests/fixtures are checked normally. Production imports of rendering/store-test APIs are rejected, without a blanket ban on runtime mock APIs.
+- [x] The current violation inventory is empty after dependency repairs. There are no architectural exceptions or boundary-rule suppressions.
+- [x] Shared exports the factory, root reducer, central types and typed hooks without upward imports. Each existing domain slice supplies its own registration and type augmentation.
+- [x] Application/test startup registers all required slices before store creation; initial state retains its existing keys and defaults, independent of route import timing or test order.
+- [x] Injected selectors read absent branches safely, and current/previous-state listeners preserve cleanup behavior. Central typed hooks and thunk result/error/cancellation typing remain usable without unsafe assertions.
+- [x] Fresh stores have independent state. Injection-specific tests use isolated reducer registries rather than polluting subsequent application tests.
+- [x] Feature middleware comes from app/test startup and retains its existing order before defaults/API middleware. No shared application singleton is constructed during registration and no dynamic middleware registry is introduced.
+- [x] Store composition/state, selectors, thunk return/error handling, fake-auth updates, cancellation, product editing/logging flows and timing-sensitive test assertions retain their behavior and type safety.
+- [x] Frontend lint, build and the verbose non-watch test suite pass; new React warnings or other unexpected stderr are fixed.
+- [x] Agent guidance points to the lint-enforced policy; frontend guidance explains slice/group conventions, store registration/startup and rule limits. The legacy Note-dependency note in ADR-0007 is updated to reflect its removal while preserving the original decision's history.
 
 **Out of scope:**
 
@@ -164,3 +164,14 @@ Inspection of installed Redux Toolkit 2.12.0 confirmed the requested injection i
 The maintainer replaced decision #1 with the shared store factory and slice-injection design after reviewing its sketch. Central `RootState`, `useAppSelector` and `useAppDispatch` are retained. The app creates the store instance after registration and supplies feature middleware. Shared imports no higher layer, so no store-composition exception is required.
 
 This supersedes the earlier requirement to keep the factory/types in app and use local state contracts instead of central typed hooks. The decisions and agent brief above now reflect the approved design. Other triage decisions remain unchanged; the ticket stays `ready-for-agent`. No application code was changed during this revision.
+
+> *This was generated by AI during implementation.*
+
+### Implementation — 2026-12-17
+
+- Shared store infrastructure uses `combineSlices` and slice-owned `injectInto` registration. App/test startup supplies feature middleware and creates initialized stores. Central state types and typed hooks are retained.
+- Colocated test providers and initialized store setup are exposed through central test support. Sibling Product features are composed by the page through render slots. Note no longer imports the Product entity.
+- ESLint discovers current and new slices and checks the approved direct-import rules without architectural exceptions. Its diagnostic suite covers 41 cases, including supported syntax, nested slices, test files and runtime mock support.
+- Validation passed: `yarn typecheck`, `yarn lint`, `yarn build`, and `yarn test --run --reporter=verbose` (374 tests in 50 files, no unexpected test stderr).
+- Lint retains 10 pre-existing React warnings. Build retains the existing large-chunk and PWA `inlineDynamicImports` warnings; this change adds no warning suppressions.
+- Browser verification is exempt: this is a behavior-neutral dependency refactor. The existing Product action JSX is rendered through page-supplied slots without changing controls or interaction behavior; focused and full-suite regressions pass.
