@@ -8,17 +8,23 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import { type FC, type ReactElement } from 'react';
+import { type FC, type ReactElement, type ReactNode } from 'react';
 import { type Product } from '@/entities/product';
 import ProductsTableRow from '../ProductsTableRow';
 
 interface ProductsTableProps {
   products: Product[];
   checkedIds: number[];
+  renderProductActions: (product: Product) => ReactNode;
   onCheckedChange: (products: Product[], newCheckedIds: number[]) => void;
 }
 
-const ProductsTable: FC<ProductsTableProps> = ({ products, checkedIds, onCheckedChange }) => {
+const ProductsTable: FC<ProductsTableProps> = ({
+  products,
+  checkedIds,
+  renderProductActions,
+  onCheckedChange,
+}) => {
   const allProductsChecked = products.length > 0 && products.length === checkedIds.length;
 
   const handleCheckedIdsChange = (): void => {
@@ -45,7 +51,11 @@ const ProductsTable: FC<ProductsTableProps> = ({ products, checkedIds, onChecked
     return (
       <>
         {products.map(product => (
-          <ProductsTableRow key={product.id} product={product} />
+          <ProductsTableRow
+            key={product.id}
+            product={product}
+            actions={renderProductActions(product)}
+          />
         ))}
       </>
     );

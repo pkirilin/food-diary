@@ -1,13 +1,16 @@
 import DeleteIcon from '@mui/icons-material/Delete';
 import { Box, IconButton, Stack, Tooltip, Typography } from '@mui/material';
-import { useState, type FC } from 'react';
+import { useState, type FC, type ReactNode } from 'react';
 import { productLib } from '@/entities/product';
-import { AddProduct } from '@/features/product/addEdit';
 import DeleteProductsDialog from './DeleteProductsDialog';
 import { SearchByCategory } from './SearchByCategory';
 import { SearchByName } from './SearchByName';
 
-const ProductsTableToolbar: FC = () => {
+interface Props {
+  createProduct: ReactNode;
+}
+
+const ProductsTableToolbar: FC<Props> = ({ createProduct }) => {
   const checkedProductIds = productLib.useCheckedProductIds();
   const [isDeleteDialogOpened, setIsDeleteDialogOpened] = useState(false);
   const isSelectionActive = checkedProductIds.length > 0;
@@ -60,7 +63,7 @@ const ProductsTableToolbar: FC = () => {
         >
           <SearchByName />
           <SearchByCategory />
-          <AddProduct />
+          {createProduct}
         </Stack>
       )}
       <DeleteProductsDialog isOpened={isDeleteDialogOpened} setIsOpened={setIsDeleteDialogOpened} />

@@ -1,5 +1,5 @@
 import { Paper } from '@mui/material';
-import { useEffect, type FC } from 'react';
+import { useEffect, type FC, type ReactNode } from 'react';
 import { type Product, productLib, productModel } from '@/entities/product';
 import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { LoadingContainer } from '@/shared/ui';
@@ -7,7 +7,12 @@ import ProductsTable from '../components/ProductsTable';
 import ProductsTablePagination from '../components/ProductsTablePagination';
 import ProductsTableToolbar from '../components/ProductsTableToolbar';
 
-const Products: FC = () => {
+interface Props {
+  createProduct: ReactNode;
+  renderProductActions: (product: Product) => ReactNode;
+}
+
+const Products: FC<Props> = ({ createProduct, renderProductActions }) => {
   const products = productLib.useProducts();
   const checkedProductIds = productLib.useCheckedProductIds();
   const filterChanged = useAppSelector(state => productModel.selectProducts(state).filter.changed);
@@ -31,11 +36,12 @@ const Products: FC = () => {
 
   return (
     <Paper>
-      <ProductsTableToolbar />
+      <ProductsTableToolbar createProduct={createProduct} />
       <LoadingContainer loading={products.isFetching}>
         <ProductsTable
           products={products.data}
           checkedIds={checkedProductIds}
+          renderProductActions={renderProductActions}
           onCheckedChange={handleCheckedProductsChange}
         />
       </LoadingContainer>

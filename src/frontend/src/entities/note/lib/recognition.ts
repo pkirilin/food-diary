@@ -1,4 +1,3 @@
-import { type productModel } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
 import { type SelectOption } from '@/shared/types';
 import { type RecognizeNoteItem } from '../api';
@@ -23,7 +22,7 @@ export const toRecognizeFormData = (images: imageLib.Image[]): FormData => {
 export const toRecognizedProductFormValues = (
   { product, quantity }: RecognizeNoteItem,
   category: SelectOption | null,
-): productModel.ProductFormValues => ({
+) => ({
   name: product.name.trim(),
   defaultQuantity: quantity,
   category,
