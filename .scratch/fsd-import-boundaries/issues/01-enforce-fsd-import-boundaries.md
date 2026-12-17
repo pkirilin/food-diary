@@ -172,6 +172,7 @@ This supersedes the earlier requirement to keep the factory/types in app and use
 - Shared store infrastructure uses `combineSlices` and slice-owned `injectInto` registration. App/test startup supplies feature middleware and creates initialized stores. Central state types and typed hooks are retained.
 - Colocated test providers and initialized store setup are exposed through central test support. Sibling Product features are composed by the page through render slots. Note no longer imports the Product entity.
 - ESLint discovers current and new slices and checks the approved direct-import rules without architectural exceptions. Its diagnostic suite covers 41 cases, including supported syntax, nested slices, test files and runtime mock support.
-- Validation passed: `yarn typecheck`, `yarn lint`, `yarn build`, and `yarn test --run --reporter=verbose` (374 tests in 50 files, no unexpected test stderr).
+- The existing Products loading, selection, deletion, filtering and pagination tests remain in place alongside the new action-slot and page-dialog tests.
+- Validation passed: `yarn typecheck`, `yarn lint`, `yarn build`, and `yarn test --run --reporter=verbose` (381 tests in 50 files, no unexpected test stderr).
 - Lint retains 10 pre-existing React warnings. Build retains the existing large-chunk and PWA `inlineDynamicImports` warnings; this change adds no warning suppressions.
 - Browser verification is exempt: this is a behavior-neutral dependency refactor. The existing Product action JSX is rendered through page-supplied slots without changing controls or interaction behavior; focused and full-suite regressions pass.
