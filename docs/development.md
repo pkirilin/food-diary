@@ -11,6 +11,27 @@ git config core.hooksPath scripts/hooks
 ```
 
 The pre-commit hook refuses commits on `main` — changes land through PR merges from feature branches.
+When a Yarn lockfile is staged, it checks that project's deduplication with
+`yarn dedupe --check` without changing files. Stage the complete lockfile before
+committing. If the check fails, run `yarn dedupe` in that project and stage the result.
+
+Run the hook regression tests with `python3 scripts/hooks/test_pre_commit.py`.
+
+## Verification
+
+Run the same non-E2E checks as CI from the repository root:
+
+```shell
+make verify           # both Yarn projects
+make verify-frontend  # frontend only
+make verify-tests     # tests project only
+```
+
+Each target runs `yarn install --immutable` before `yarn verify` in its project.
+Yarn needs the `node_modules` state file to start package scripts on a fresh checkout.
+The `verify` scripts check lockfile deduplication, linting, and builds or types.
+Frontend verification also checks the generated route tree and runs frontend tests.
+These targets don't need Docker. CI runs Playwright E2E tests separately.
 
 ## Setting up the entire app (Frontend and Backend)
 

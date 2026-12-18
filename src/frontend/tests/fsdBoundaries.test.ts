@@ -10,7 +10,12 @@ import tseslint from 'typescript-eslint';
 import { createFsdZones } from '../fsdBoundaries.js';
 
 const frontendDirectory = resolve(import.meta.dirname, '..');
-const eslint = new ESLint({ cwd: frontendDirectory });
+const boundaryRule = 'import-x/no-restricted-paths';
+const boundaryOptions: ESLint.Options = {
+  ruleFilter: ({ ruleId }) => ruleId === boundaryRule,
+  overrideConfig: { languageOptions: { parserOptions: { projectService: false } } },
+};
+const eslint = new ESLint({ ...boundaryOptions, cwd: frontendDirectory });
 
 const boundaryErrors = async (source: string, filePath: string) => {
   const [result] = await eslint.lintText(source, {
@@ -18,7 +23,7 @@ const boundaryErrors = async (source: string, filePath: string) => {
   });
 
   expect(result.fatalErrorCount).toBe(0);
-  return result.messages.filter(message => message.ruleId === 'import-x/no-restricted-paths');
+  return result.messages.filter(message => message.ruleId === boundaryRule);
 };
 
 test('rejects imports from a higher layer through the real ESLint config', async () => {
@@ -147,6 +152,7 @@ test('rejects production rendering helpers as well as store helpers', async () =
 
 test('anchors resolution and zones when ESLint runs from the repository root', async () => {
   const fromRepository = new ESLint({
+    ...boundaryOptions,
     cwd: resolve(frontendDirectory, '../..'),
     overrideConfigFile: join(frontendDirectory, 'eslint.config.js'),
   });
@@ -155,9 +161,7 @@ test('anchors resolution and zones when ESLint runs from the repository root', a
   });
 
   expect(result.fatalErrorCount).toBe(0);
-  expect(
-    result.messages.filter(message => message.ruleId === 'import-x/no-restricted-paths'),
-  ).toHaveLength(1);
+  expect(result.messages.filter(message => message.ruleId === boundaryRule)).toHaveLength(1);
 });
 
 test('discovers new top-level and grouped slices without a slice allowlist', async () => {

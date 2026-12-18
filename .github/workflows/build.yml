@@ -6,6 +6,8 @@ on:
       - ".github/workflows/**"
       - "src/**"
       - "tests/**"
+      - "scripts/hooks/**"
+      - "Makefile"
       - "Dockerfile"
       - ".dockerignore"
 
@@ -13,6 +15,12 @@ permissions:
   contents: read
 
 jobs:
+  hooks:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test pre-commit hook
+        run: python3 scripts/hooks/test_pre_commit.py
   backend:
     runs-on: ubuntu-22.04
     defaults:
@@ -38,27 +46,14 @@ jobs:
         run: dotnet test tests/FoodDiary.ComponentTests --no-restore --verbosity normal
   frontend:
     runs-on: ubuntu-22.04
-    defaults:
-      run:
-        working-directory: 'src/frontend'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - name: Install
-        run: yarn install --immutable
-      - name: Check lockfile is deduplicated
-        run: yarn dedupe --check
-      - name: Lint
-        run: yarn lint
-      - name: Build
-        run: yarn build
-      - name: Check generated route tree is committed
-        run: git diff --exit-code -- src/app/routeTree.gen.ts
-      - name: Test
-        run: yarn test
+      - name: Verify
+        run: make verify-frontend
   e2e-tests:
     needs:
       - backend
@@ -77,12 +72,9 @@ jobs:
       uses: actions/setup-node@v7
       with:
         node-version: '24'
-    - name: Install dependencies
-      run: yarn install --immutable
-    - name: Check lockfile is deduplicated
-      run: yarn dedupe --check
-    - name: Lint
-      run: yarn lint
+    - name: Verify
+      working-directory: .
+      run: make verify-tests
     - name: Install Playwright Browsers
       run: yarn playwright install --with-deps
     - name: Run Playwright tests

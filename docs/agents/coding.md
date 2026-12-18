@@ -3,6 +3,8 @@
 ## Self-Check Steps
 
 - Run build and tests before finishing any coding task
+- For frontend or E2E-project changes, use the shared non-E2E verification commands
+  in [Development — Verification](../development.md#verification), which CI also runs.
 
 ## Comments
 
