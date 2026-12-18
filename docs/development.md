@@ -11,6 +11,11 @@ git config core.hooksPath scripts/hooks
 ```
 
 The pre-commit hook refuses commits on `main` — changes land through PR merges from feature branches.
+When a Yarn lockfile is staged, it checks that project's deduplication with
+`yarn dedupe --check` without changing files. Stage the complete lockfile before
+committing. If the check fails, run `yarn dedupe` in that project and stage the result.
+
+Run the hook regression tests with `python3 scripts/hooks/test_pre_commit.py`.
 
 ## Setting up the entire app (Frontend and Backend)
 

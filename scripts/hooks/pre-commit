@@ -1,6 +1,20 @@
 #!/bin/sh
+set -e
+
+cd "$(git rev-parse --show-toplevel)"
 branch=$(git symbolic-ref --short HEAD 2>/dev/null)
 if [ "$branch" = "main" ]; then
   echo "pre-commit: refusing commit on 'main' — branch first (bypass: git commit --no-verify)" >&2
   exit 1
 fi
+
+for project in src/frontend tests; do
+  lockfile="$project/yarn.lock"
+  if ! git diff --cached --quiet --diff-filter=ACMR -- "$lockfile"; then
+    if ! git diff --quiet -- "$lockfile"; then
+      echo "pre-commit: stage all changes to $lockfile before checking deduplication" >&2
+      exit 1
+    fi
+    (cd "$project" && yarn dedupe --check)
+  fi
+done
