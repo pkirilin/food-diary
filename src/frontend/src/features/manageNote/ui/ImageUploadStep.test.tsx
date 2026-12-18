@@ -5,7 +5,7 @@ import { type RecognizeNoteItem } from '@/entities/note';
 import { type OnSubmitProductFn, type productModel } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
 import { type SelectOption } from '@/shared/types';
-import { TestProvider } from '@tests/render';
+import { RootProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { actions } from '../model';
 import { ImageUploadStep } from './ImageUploadStep';
@@ -41,12 +41,12 @@ const renderStep = (
   store.dispatch(actions.noteRecognitionSucceded({ notes: suggestions }));
 
   render(
-    <TestProvider store={store}>
+    <RootProvider store={store}>
       <ImageUploadStep images={images} onSubmitProduct={onSubmitProduct} />
       <button type="submit" form="product-form">
         Add
       </button>
-    </TestProvider>,
+    </RootProvider>,
   );
 
   return { onSubmitProduct };

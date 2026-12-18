@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { type SelectOption } from '@/shared/types';
-import { TestProvider } from '@tests/render';
+import { RootProvider } from '@tests/render';
 import { configureStore } from '@tests/store';
 import { type ProductFormValues } from '../model';
 import { ProductForm } from './ProductForm';
@@ -21,7 +21,7 @@ const defaultValues: ProductFormValues = {
 
 const renderForm = (autoFocus: boolean): void => {
   render(
-    <TestProvider store={configureStore()}>
+    <RootProvider store={configureStore()}>
       <ProductForm
         formId="product-form"
         autoFocus={autoFocus}
@@ -30,7 +30,7 @@ const renderForm = (autoFocus: boolean): void => {
         categoriesLoading={false}
         onSubmit={vi.fn()}
       />
-    </TestProvider>,
+    </RootProvider>,
   );
 };
 

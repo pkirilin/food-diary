@@ -11,7 +11,7 @@ import {
 import { API_URL } from '@/shared/config';
 import { type SelectOption } from '@/shared/types';
 import { server } from '@tests/mockApi/server';
-import { TestProvider } from '@tests/render';
+import { RootProvider } from '@tests/render';
 import { WithTriggerButton } from '@tests/sideEffects';
 import { configureStore } from '@tests/store';
 import { ProductInputDialog } from './ProductInputDialog';
@@ -34,7 +34,7 @@ class ProductInputDialogBuilder {
 
   please(): ReactElement {
     return (
-      <TestProvider store={configureStore()}>
+      <RootProvider store={configureStore()}>
         <WithTriggerButton label="Open">
           {({ active, onTriggerClick }) => (
             <ProductInputDialog
@@ -50,7 +50,7 @@ class ProductInputDialogBuilder {
             />
           )}
         </WithTriggerButton>
-      </TestProvider>
+      </RootProvider>
     );
   }
 
