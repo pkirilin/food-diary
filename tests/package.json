@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "verify": "yarn install --immutable && yarn dedupe --check && yarn lint && yarn tsc --noEmit"
+    "verify": "yarn dedupe --check && yarn lint && yarn tsc --noEmit"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

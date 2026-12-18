@@ -27,11 +27,11 @@ make verify-frontend  # frontend only
 make verify-tests     # tests project only
 ```
 
-Each target calls `yarn verify` in its project. The scripts in the corresponding
-`package.json` define the checks and stop at the first failure. They include
-immutable installation, lockfile deduplication, linting, and build/type checks;
-frontend verification also checks the generated route tree and runs frontend tests.
-Neither command runs Playwright E2E tests or needs Docker. CI runs E2E tests separately.
+Each target runs `yarn install --immutable` before `yarn verify` in its project.
+Yarn needs the `node_modules` state file to start package scripts on a fresh checkout.
+The `verify` scripts check lockfile deduplication, linting, and builds or types.
+Frontend verification also checks the generated route tree and runs frontend tests.
+These targets don't need Docker. CI runs Playwright E2E tests separately.
 
 ## Setting up the entire app (Frontend and Backend)
 

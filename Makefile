@@ -3,10 +3,10 @@
 verify: verify-frontend verify-tests
 
 verify-frontend:
-	cd src/frontend && yarn verify
+	cd src/frontend && yarn install --immutable && yarn verify
 
 verify-tests:
-	cd tests && yarn verify
+	cd tests && yarn install --immutable && yarn verify
 
 test-frontend:
 	cd src/frontend && yarn test

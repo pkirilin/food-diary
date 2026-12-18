@@ -46,9 +46,6 @@ jobs:
         run: dotnet test tests/FoodDiary.ComponentTests --no-restore --verbosity normal
   frontend:
     runs-on: ubuntu-22.04
-    defaults:
-      run:
-        working-directory: 'src/frontend'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -56,7 +53,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify
-        run: yarn verify
+        run: make verify-frontend
   e2e-tests:
     needs:
       - backend
@@ -76,7 +73,8 @@ jobs:
       with:
         node-version: '24'
     - name: Verify
-      run: yarn verify
+      working-directory: .
+      run: make verify-tests
     - name: Install Playwright Browsers
       run: yarn playwright install --with-deps
     - name: Run Playwright tests
