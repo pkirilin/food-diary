@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "verify": "yarn install --immutable && yarn dedupe --check && yarn lint && yarn build && git diff --exit-code -- src/app/routeTree.gen.ts && yarn test --run --reporter=verbose",
     "update-sdks": "yarn dlx @yarnpkg/sdks"
   },
   "dependencies": {

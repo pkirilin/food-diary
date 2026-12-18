@@ -17,6 +17,22 @@ committing. If the check fails, run `yarn dedupe` in that project and stage the 
 
 Run the hook regression tests with `python3 scripts/hooks/test_pre_commit.py`.
 
+## Verification
+
+Run the same non-E2E checks as CI from the repository root:
+
+```shell
+make verify           # both Yarn projects
+make verify-frontend  # frontend only
+make verify-tests     # tests project only
+```
+
+Each target calls `yarn verify` in its project. The scripts in the corresponding
+`package.json` define the checks and stop at the first failure. They include
+immutable installation, lockfile deduplication, linting, and build/type checks;
+frontend verification also checks the generated route tree and runs frontend tests.
+Neither command runs Playwright E2E tests or needs Docker. CI runs E2E tests separately.
+
 ## Setting up the entire app (Frontend and Backend)
 
 Before starting, ensure you have the following installed on your machine:

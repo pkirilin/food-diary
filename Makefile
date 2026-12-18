@@ -1,3 +1,13 @@
+.PHONY: verify verify-frontend verify-tests
+
+verify: verify-frontend verify-tests
+
+verify-frontend:
+	cd src/frontend && yarn verify
+
+verify-tests:
+	cd tests && yarn verify
+
 test-frontend:
 	cd src/frontend && yarn test
 
