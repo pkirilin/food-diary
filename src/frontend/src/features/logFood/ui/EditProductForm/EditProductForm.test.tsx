@@ -1,9 +1,9 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { HttpResponse, http } from 'msw';
-import { type AppStore } from '@/app/store';
 import { type foodLogModel } from '@/entities/foodLog';
 import { API_URL } from '@/shared/config';
+import { type AppStore } from '@/shared/store';
 import { captureFocusDuring, holdNextNutritionSuggestion } from '@tests/lib';
 import { server } from '@tests/mockApi/server';
 import { render } from '@tests/render';

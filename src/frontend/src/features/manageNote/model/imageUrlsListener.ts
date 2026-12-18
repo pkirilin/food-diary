@@ -1,7 +1,8 @@
 import { type WithSlice, createListenerMiddleware } from '@reduxjs/toolkit';
 import { manageNoteSlice } from './manageNoteSlice';
 
-export const imageUrlsListener = createListenerMiddleware<WithSlice<typeof manageNoteSlice>>();
+export const imageUrlsListener =
+  createListenerMiddleware<Partial<WithSlice<typeof manageNoteSlice>>>();
 
 imageUrlsListener.startListening({
   predicate: (_action, currentState, previousState) =>

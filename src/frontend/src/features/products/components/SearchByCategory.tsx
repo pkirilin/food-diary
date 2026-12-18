@@ -1,15 +1,15 @@
 import { Divider, MenuItem, TextField, Typography } from '@mui/material';
 import { type FC, type ChangeEventHandler } from 'react';
-import { useAppDispatch, useAppSelector } from '@/app/store';
 import { categoryLib } from '@/entities/category';
 import { productModel } from '@/entities/product';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 import { type SelectOption } from '@/shared/types';
 import * as styles from '../styles';
 
 const ANY_CATEGORY_VALUE = ' ';
 
 export const SearchByCategory: FC = () => {
-  const category = useAppSelector(state => state.products.filter.category);
+  const category = useAppSelector(state => productModel.selectProducts(state).filter.category);
   const { categories } = categoryLib.useCategoriesForSelect();
   const dispatch = useAppDispatch();
 

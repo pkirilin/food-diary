@@ -9,8 +9,9 @@ import { act, type RenderResult, render as rtlRender } from '@testing-library/re
 import { type ReactElement } from 'react';
 import { RootProvider } from '@/app/RootProvider';
 import { createAppRouter } from '@/app/router';
-import { type AppStore, configureStore } from '@/app/store';
+import { type AppStore } from '@/shared/store';
 import { usersService } from '../mockApi/user';
+import { configureStore } from '../store';
 import TestEnvironment from './TestEnvironment';
 
 interface RenderOptions {

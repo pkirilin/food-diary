@@ -1,7 +1,7 @@
-import { useAppDispatch } from '@/app/store';
 import { noteApi, noteLib } from '@/entities/note';
 import { parseClientError } from '@/shared/api';
 import { type imageLib } from '@/shared/lib';
+import { useAppDispatch } from '@/shared/store';
 import { actions } from '../model';
 
 type RecognizeNotesFn = (images: imageLib.Image[]) => Promise<void>;

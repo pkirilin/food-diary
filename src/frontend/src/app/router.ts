@@ -1,7 +1,7 @@
 import { createHashHistory, createRouter, type RouterHistory } from '@tanstack/react-router';
+import { type AppStore } from '@/shared/store';
 import { type AppBarConfig } from '@/widgets/Navigation';
 import { routeTree } from './routeTree.gen';
-import { type AppStore } from './store';
 import { ErrorScreen } from './ui';
 
 interface AppRouterOptions {

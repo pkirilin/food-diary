@@ -1,10 +1,11 @@
-import { type PayloadAction, createSlice, isAnyOf } from '@reduxjs/toolkit';
+import { type PayloadAction, createSlice, isAnyOf, type WithSlice } from '@reduxjs/toolkit';
 import { foodLogModel } from '@/entities/foodLog';
 import { type imageLib } from '@/shared/lib';
+import { rootReducer } from '@/shared/store/rootReducer';
 
 const initialState: imageLib.Image[] = [];
 
-export const recognitionPhotosSlice = createSlice({
+const slice = createSlice({
   name: 'recognitionPhotos',
   initialState,
   selectors: {
@@ -21,3 +22,9 @@ export const recognitionPhotosSlice = createSlice({
     );
   },
 });
+
+declare module '@/shared/store/rootReducer' {
+  interface LazyLoadedSlices extends WithSlice<typeof slice> {}
+}
+
+export const recognitionPhotosSlice = slice.injectInto(rootReducer);

@@ -10,9 +10,9 @@ import {
   ListItemIcon,
 } from '@mui/material';
 import { useMemo, type FC, type MouseEventHandler } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { categoryLib } from '@/entities/category';
 import { type ProductSelectOption, productApi, productLib, productModel } from '@/entities/product';
+import { useAppDispatch } from '@/shared/store';
 import { type NoteFormValuesProduct, actions } from '../model';
 
 interface Props {

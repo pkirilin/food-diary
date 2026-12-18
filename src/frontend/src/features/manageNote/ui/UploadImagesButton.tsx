@@ -1,6 +1,6 @@
 import PhotoIcon from '@mui/icons-material/Photo';
 import { type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
+import { useAppDispatch } from '@/shared/store';
 import { ImagePicker } from '@/shared/ui';
 import { useRecognizeNotes } from '../lib/useRecognizeNotes';
 import { actions } from '../model';

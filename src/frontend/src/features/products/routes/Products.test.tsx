@@ -3,8 +3,20 @@ import userEvent from '@testing-library/user-event';
 import { render } from '@tests/render';
 import Products from './Products';
 
+test('renders supplied Product actions in the toolbar and each loaded row', async () => {
+  await render(
+    <Products
+      createProduct={<button type="button">Create Product</button>}
+      renderProductActions={product => <button type="button">Inspect {product.name}</button>}
+    />,
+  );
+
+  expect(screen.getByRole('button', { name: 'Create Product' })).toBeVisible();
+  expect(await screen.findByRole('button', { name: 'Inspect Bread' })).toBeVisible();
+});
+
 test('products are loaded into table', async () => {
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
 
   const bread = await screen.findByText(/bread/i);
 
@@ -14,7 +26,7 @@ test('products are loaded into table', async () => {
 });
 
 test('product can be selected', async () => {
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
 
   const breadCheckbox = await screen.findByLabelText(/select bread/i);
   await userEvent.click(breadCheckbox);
@@ -23,7 +35,7 @@ test('product can be selected', async () => {
 });
 
 test('all products can be selected', async () => {
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
 
   const selectAll = await screen.findByLabelText(/select all/i);
   await waitFor(() => expect(selectAll).toBeEnabled());
@@ -33,7 +45,7 @@ test('all products can be selected', async () => {
 });
 
 test('products can be deleted', async () => {
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
 
   const breadCheckbox = await screen.findByLabelText(/select bread/i);
   await userEvent.click(breadCheckbox);
@@ -48,7 +60,7 @@ test('products can be deleted', async () => {
 
 test('products can be filtered by category', async () => {
   const user = userEvent.setup();
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
 
   const categoryField = await screen.findByLabelText(/category/i);
   await user.click(categoryField);
@@ -63,7 +75,7 @@ test('products can be filtered by category', async () => {
 test('products can be filtered by name', async () => {
   const user = userEvent.setup();
 
-  await render(<Products />);
+  await render(<Products createProduct={null} renderProductActions={() => null} />);
   const searchField = await screen.findByPlaceholderText(/search by name/i);
   await user.type(searchField, 'bre');
 
@@ -72,7 +84,9 @@ test('products can be filtered by name', async () => {
 });
 
 test('products in table are split by pages', async () => {
-  await render(<Products />, { pageSizeOverride: 2 });
+  await render(<Products createProduct={null} renderProductActions={() => null} />, {
+    pageSizeOverride: 2,
+  });
 
   const paginationForTheFirstPage = await screen.findByText(/1–.* of .*/i);
   expect(paginationForTheFirstPage).toBeVisible();

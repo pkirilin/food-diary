@@ -1,4 +1,3 @@
-import { useAppDispatch } from '@/app/store';
 import { noteApi } from '@/entities/note';
 import {
   type CreateProductRequest,
@@ -8,6 +7,7 @@ import {
   type productModel,
   type OnSubmitProductFn,
 } from '@/entities/product';
+import { useAppDispatch } from '@/shared/store';
 import { type NoteFormValuesProduct, actions } from '../model';
 
 const toCreateProductRequest = (

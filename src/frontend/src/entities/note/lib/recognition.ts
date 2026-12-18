@@ -1,7 +1,4 @@
-import { type productModel } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
-import { type SelectOption } from '@/shared/types';
-import { type RecognizeNoteItem } from '../api';
 
 const toBlob = (dataUrl: string): Blob => {
   const [header, base64] = dataUrl.split(',');
@@ -19,18 +16,3 @@ export const toRecognizeFormData = (images: imageLib.Image[]): FormData => {
 
   return formData;
 };
-
-export const toRecognizedProductFormValues = (
-  { product, quantity }: RecognizeNoteItem,
-  category: SelectOption | null,
-): productModel.ProductFormValues => ({
-  name: product.name.trim(),
-  defaultQuantity: quantity,
-  category,
-  calories: product.caloriesCost,
-  protein: product.protein,
-  fats: product.fats,
-  carbs: product.carbs,
-  sugar: product.sugar,
-  salt: product.salt,
-});

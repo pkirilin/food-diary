@@ -1,5 +1,6 @@
-import { type AppStore, configureStore } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
+import { type AppStore } from '@/shared/store';
+import { configureStore } from '@tests/store';
 
 export const MEAL_DRAFT_DATE = '2023-10-19';
 

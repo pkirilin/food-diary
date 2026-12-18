@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
 import { dateLib } from '@/shared/lib';
+import { RootProvider } from '@tests/render';
+import { configureStore } from '@tests/store';
 import { WeightLogsList } from './WeightLogsList';
 
 afterEach(() => {

@@ -1,10 +1,10 @@
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import { IconButton, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { MissingNutritionValuesIndicator, productModel } from '@/entities/product';
 import { holdSoftKeyboardForNextField } from '@/shared/lib';
+import { useAppDispatch } from '@/shared/store';
 
 interface Props {
   foodLog: foodLogModel.MealDraftFoodLog;

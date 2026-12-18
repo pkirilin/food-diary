@@ -4,6 +4,27 @@
 
 ### Architecture
 
+#### Imports
+
+`src/frontend/eslint.config.js` enforces import rules through `import-x/no-restricted-paths`. `src/frontend/fsdBoundaries.js` discovers slices and builds the zones.
+
+- Immediate directories under `entities`, `features` and `widgets` are slices. The explicit groups `features/note` and `features/product` instead contain separate child slices. New slices inherit the rules automatically; add a new grouping directory to the grouping set when needed.
+- `app` and `shared` have segments, not slices. The current flat `pages/ui` collection stays unchanged. Same-slice relative and alias imports are allowed.
+- Colocated tests and fixtures obey the same layer/slice rules. Full-app test providers and initialized store setup are available through `@tests/render` and `@tests/store`, outside the source layers.
+- Production source cannot import test-only support. The deliberate `@tests/mockApi` imports remain available for browser MSW and fake auth.
+- The rule checks resolved direct imports: static imports, type-only imports, source-bearing re-exports, literal `import()` and literal `require()`. It skips unresolved paths, computed specifiers, TypeScript import-type expressions, import-equals declarations and `require.resolve`. It does not check transitive dependencies or public entry points.
+
+#### Store startup
+
+- `shared/store` owns the root reducer, store factory, `RootState`, `AppStore`, `AppDispatch` and typed hooks. The shared API is statically configured there.
+- Each entity/feature extends the root reducer module's `LazyLoadedSlices` interface with `WithSlice<typeof slice>` and registers its slice with `slice.injectInto(rootReducer)`. Keep domain reducers and type augmentation with their owning slices.
+- Import the root reducer's defining module for registration. Importing typed hooks or registrations must not construct an application store.
+- `app/createAppStore` loads required registrations before calling the shared factory and supplies feature middleware in its existing order. The application instance stays in `app/store`; `@tests/store` uses the same bootstrap for fresh stores. Register required slices before store creation, not through incidental route imports.
+- Injected branches are optional in `RootState`. Export selectors from the returned injected slice and use them for both normal and listener current/previous-state reads. They supply initial values when a branch is absent; injection itself does not initialize an existing store's state.
+- Fresh stores have independent state, but the root reducer's registration map is shared. Use isolated reducers when testing injection/replacement behavior.
+
+#### Implementation
+
 - Always prioritize arrow function expressions (`const fn = () => {}`) over function definitions (`function fn() {}`). Exception: route components in `src/app/routes/` are function declarations placed below the route definition (`export const Route = createFileRoute(...)({ component: HistoryRoute })`, then `function HistoryRoute() {}`), following TanStack Router's idiom. No lint rule enforces component style since `eslint-plugin-react` was dropped, so follow it by convention.
 - Redux holds validated values only. Input being typed, or input that failed validation, stays in its react-hook-form form; dispatch once the form validates.
 - Custom hooks must not own UI-presentation concerns (alerts, snackbars, toasts, dialogs). Keep that state in the component and let the hook report outcomes through callbacks (e.g. `onError(message)`, `onInfo(message)`) that the component wires to its UI.

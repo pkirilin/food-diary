@@ -1,7 +1,7 @@
-import { useAppDispatch } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { noteApi } from '@/entities/note';
 import { type ClientError, parseClientError } from '@/shared/api';
+import { useAppDispatch } from '@/shared/store';
 import { toCreateNotesRequest } from './mapping';
 
 interface LogMealDraftResult {

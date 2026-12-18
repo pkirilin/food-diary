@@ -1,12 +1,20 @@
-import { type productModel } from '@/entities/product';
 import { type NoteItem } from '../api';
 import { addNullable, calculateNutritionValue } from '../lib/calculationHelpers';
 
 export const calculateCalories = ({ product, productQuantity }: NoteItem): number =>
   Math.floor((product.calories * productQuantity) / 100);
 
-export const calculateNutritionValues = (notes: NoteItem[]): productModel.NutritionValues => {
-  const nutritionValues: productModel.NutritionValues = {
+export interface NutritionValues {
+  calories: number;
+  protein: number | null;
+  fats: number | null;
+  carbs: number | null;
+  sugar: number | null;
+  salt: number | null;
+}
+
+export const calculateNutritionValues = (notes: NoteItem[]): NutritionValues => {
+  const nutritionValues: NutritionValues = {
     calories: 0,
     protein: null,
     fats: null,

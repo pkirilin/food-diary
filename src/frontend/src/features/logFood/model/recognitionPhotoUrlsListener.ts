@@ -2,7 +2,7 @@ import { type WithSlice, createListenerMiddleware } from '@reduxjs/toolkit';
 import { recognitionPhotosSlice } from './recognitionPhotosSlice';
 
 export const recognitionPhotoUrlsListener =
-  createListenerMiddleware<WithSlice<typeof recognitionPhotosSlice>>();
+  createListenerMiddleware<Partial<WithSlice<typeof recognitionPhotosSlice>>>();
 
 recognitionPhotoUrlsListener.startListening({
   predicate: (_action, currentState, previousState) =>

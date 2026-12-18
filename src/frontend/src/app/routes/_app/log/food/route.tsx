@@ -1,7 +1,7 @@
 import { createFileRoute, Outlet, redirect, useBlocker } from '@tanstack/react-router';
-import { useAppDispatch, useAppSelector } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { DiscardMealDraftDialog } from '@/features/logFood';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 
 export const Route = createFileRoute('/_app/log/food')({
   staticData: { appBar: null },

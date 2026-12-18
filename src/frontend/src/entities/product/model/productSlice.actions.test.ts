@@ -1,6 +1,6 @@
-import { configureStore } from '@/app/store';
 import { type SelectOption } from '@/shared/types';
-import { type ProductItemsFilter, actions } from './productSlice';
+import { configureStore } from '@tests/store';
+import { type ProductItemsFilter, actions, selectProducts } from './productSlice';
 
 const { productChecked, productsChecked, productsUnchecked, productUnchecked } = actions;
 
@@ -12,7 +12,7 @@ test('products can be checked and unchecked', () => {
   store.dispatch(productUnchecked(2));
   store.dispatch(productsUnchecked([1, 4, 3]));
 
-  expect(store.getState().products.checkedProductIds).toStrictEqual<number[]>([]);
+  expect(selectProducts(store.getState()).checkedProductIds).toStrictEqual<number[]>([]);
 });
 
 describe('productSearchNameChanged', () => {
@@ -21,7 +21,7 @@ describe('productSearchNameChanged', () => {
 
     store.dispatch(actions.productSearchNameChanged('test'));
 
-    expect(store.getState().products.filter).toStrictEqual<ProductItemsFilter>({
+    expect(selectProducts(store.getState()).filter).toStrictEqual<ProductItemsFilter>({
       pageNumber: 1,
       pageSize: 10,
       productSearchName: 'test',
@@ -37,7 +37,7 @@ describe('productSearchNameChanged', () => {
     store.dispatch(actions.pageSizeChanged(20));
     store.dispatch(actions.productSearchNameChanged('test'));
 
-    expect(store.getState().products.filter).toEqual(
+    expect(selectProducts(store.getState()).filter).toEqual(
       expect.objectContaining<Partial<ProductItemsFilter>>({
         pageNumber: 1,
         pageSize: 10,
@@ -53,7 +53,7 @@ describe('filterByCategoryChanged', () => {
 
     store.dispatch(actions.filterByCategoryChanged(category));
 
-    expect(store.getState().products.filter).toStrictEqual<ProductItemsFilter>({
+    expect(selectProducts(store.getState()).filter).toStrictEqual<ProductItemsFilter>({
       pageNumber: 1,
       pageSize: 10,
       category,
@@ -68,7 +68,7 @@ describe('filterByCategoryChanged', () => {
     store.dispatch(actions.pageSizeChanged(20));
     store.dispatch(actions.filterByCategoryChanged({ id: 1, name: 'Test category' }));
 
-    expect(store.getState().products.filter).toEqual(
+    expect(selectProducts(store.getState()).filter).toEqual(
       expect.objectContaining<Partial<ProductItemsFilter>>({
         pageNumber: 1,
         pageSize: 10,
@@ -87,7 +87,7 @@ describe('filterReset', () => {
     store.dispatch(actions.filterByCategoryChanged({ id: 1, name: 'Test category' }));
     store.dispatch(actions.filterReset());
 
-    expect(store.getState().products.filter).toStrictEqual<ProductItemsFilter>({
+    expect(selectProducts(store.getState()).filter).toStrictEqual<ProductItemsFilter>({
       pageNumber: 1,
       pageSize: 10,
       category: null,

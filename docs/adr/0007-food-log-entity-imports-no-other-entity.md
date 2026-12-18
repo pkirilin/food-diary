@@ -1,14 +1,22 @@
 # The foodLog entity imports no other entity
 
-Status: accepted (2026-11-01)
+Status: accepted (2026-11-01), amended (2026-12-17, 2026-12-18)
 
 `entities/foodLog` is the frontend's home for Food Log concepts, starting with the Meal
 Draft. It imports nothing from another entity slice: not `entities/note`, not
 `entities/product`. There are two reasons. `foodLog` is meant to replace the legacy
 `entities/note` later, and it can't do that while depending on it. And entities that import
 each other can't change independently, because a change in one ripples into the other.
-The existing `entities/note` → `entities/product` import is older than this decision and
-is not affected by it.
+At the time, the existing `entities/note` → `entities/product` import was older than
+this decision and was not affected by it.
+
+Amendment (2026-12-17): lint-enforced FSD isolation also removes that legacy dependency.
+Note owns its nutrition-values type. The original `foodLog` decision is unchanged.
+
+Follow-up (2026-12-18): `manageNote` and `logFood` each own a recognition-to-Product-form
+mapping with an explicit `ProductFormValues` return type. This duplication is intentional:
+each consuming feature can depend on both entities without coupling the entities or
+the features to each other.
 
 ## Consequences
 

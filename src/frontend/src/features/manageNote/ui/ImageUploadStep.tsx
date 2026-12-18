@@ -1,13 +1,14 @@
 import RefreshIcon from '@mui/icons-material/Refresh';
 import { Alert, AlertTitle, LinearProgress, Stack, Typography } from '@mui/material';
 import { type FC } from 'react';
-import { useAppSelector } from '@/app/store';
 import { categoryLib } from '@/entities/category';
-import { noteLib } from '@/entities/note';
 import { ProductForm, type OnSubmitProductFn } from '@/entities/product';
 import { type imageLib } from '@/shared/lib';
+import { useAppSelector } from '@/shared/store';
 import { Button, ImagePreviewList } from '@/shared/ui';
+import { toRecognizedProductFormValues } from '../lib/toRecognizedProductFormValues';
 import { useRecognizeNotes } from '../lib/useRecognizeNotes';
+import { selectManageNote } from '../model';
 import { SuggestionSkeleton } from './SuggestionSkeleton';
 
 interface Props {
@@ -17,11 +18,11 @@ interface Props {
 
 export const ImageUploadStep: FC<Props> = ({ images, onSubmitProduct }) => {
   const recognizeNotes = useRecognizeNotes();
-  const isSubmitting = useAppSelector(state => state.manageNote.isSubmitting);
+  const isSubmitting = useAppSelector(state => selectManageNote(state).isSubmitting);
   const { categories, categoriesLoading } = categoryLib.useCategoriesForSelect();
 
   const { suggestions, isLoading, error } = useAppSelector(
-    state => state.manageNote.noteRecognition,
+    state => selectManageNote(state).noteRecognition,
   );
 
   if (isLoading) {
@@ -80,10 +81,7 @@ export const ImageUploadStep: FC<Props> = ({ images, onSubmitProduct }) => {
         <ProductForm
           formId="product-form"
           autoFocus={false}
-          defaultValues={noteLib.toRecognizedProductFormValues(
-            suggestion,
-            categories.at(0) ?? null,
-          )}
+          defaultValues={toRecognizedProductFormValues(suggestion, categories.at(0) ?? null)}
           categories={categories}
           categoriesLoading={false}
           onSubmit={onSubmitProduct}

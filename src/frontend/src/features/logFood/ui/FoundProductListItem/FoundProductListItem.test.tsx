@@ -1,8 +1,8 @@
 import { List } from '@mui/material';
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type AppStore } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
+import { type AppStore } from '@/shared/store';
 import { captureFocusDuring } from '@tests/lib';
 import { render } from '@tests/render';
 import {

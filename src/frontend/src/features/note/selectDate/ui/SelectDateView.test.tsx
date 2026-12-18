@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { RootProvider } from '@/app/RootProvider';
-import { configureStore } from '@/app/store';
+import { RootProvider } from '@tests/render';
+import { configureStore } from '@tests/store';
 import { SelectDateView, type OnSubmitDateFn } from './SelectDateView';
 
 const OCT_19_2023 = new Date(2023, 9, 19);

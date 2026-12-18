@@ -1,5 +1,5 @@
-import { useAppDispatch } from '@/app/store';
 import { type GetProductByIdResponse, productApi, type productModel } from '@/entities/product';
+import { useAppDispatch } from '@/shared/store';
 import { actions } from '../model';
 import { type OnEditProductFn as OnLoadProductForEditFn } from '../ui/NoteForm';
 

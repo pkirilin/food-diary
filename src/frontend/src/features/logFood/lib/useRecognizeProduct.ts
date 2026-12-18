@@ -3,6 +3,7 @@ import { type productModel } from '@/entities/product';
 import { type ClientError, parseClientError } from '@/shared/api';
 import { type imageLib } from '@/shared/lib';
 import { RECOGNITION_REQUEST_KEY } from '../model';
+import { toRecognizedProductFormValues } from './toRecognizedProductFormValues';
 
 interface RecognizeProductResult {
   isRecognizing: boolean;
@@ -23,7 +24,7 @@ export const useRecognizeProduct = (): RecognizeProductResult => {
   return {
     isRecognizing: isLoading || isAborted,
     error: isError ? parseClientError(error) : null,
-    recognizedProduct: suggestion ? noteLib.toRecognizedProductFormValues(suggestion, null) : null,
+    recognizedProduct: suggestion ? toRecognizedProductFormValues(suggestion, null) : null,
     recognize: photos => {
       sendPhotos(noteLib.toRecognizeFormData(photos));
     },

@@ -1,6 +1,6 @@
 import { type ReactElement, type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
 import { type NoteItem } from '@/entities/note';
+import { useAppDispatch } from '@/shared/store';
 import { actions } from '../model';
 import { NoteInputDialog } from './NoteInputDialog';
 

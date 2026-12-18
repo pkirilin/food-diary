@@ -2,10 +2,10 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { IconButton, ListItem, ListItemButton, ListItemText } from '@mui/material';
 import { type FC } from 'react';
-import { useAppDispatch, useAppSelector } from '@/app/store';
 import { foodLogModel } from '@/entities/foodLog';
 import { MissingNutritionValuesIndicator, productModel } from '@/entities/product';
 import { holdSoftKeyboardForNextField } from '@/shared/lib';
+import { useAppDispatch, useAppSelector } from '@/shared/store';
 
 interface Props {
   product: foodLogModel.MealDraftProduct;

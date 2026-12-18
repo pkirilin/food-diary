@@ -1,6 +1,6 @@
 import { Box, Button } from '@mui/material';
 import { type FC } from 'react';
-import { useAppDispatch } from '@/app/store';
+import { useAppDispatch } from '@/shared/store';
 import { type NavigateToHref, signIn } from '../lib';
 import GoogleIcon from './GoogleIcon';
 

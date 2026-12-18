@@ -1,6 +1,7 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import { productApi } from '@/entities/product';
+import { createSlice, type PayloadAction, type WithSlice } from '@reduxjs/toolkit';
+import { rootReducer } from '@/shared/store/rootReducer';
 import { type ItemsFilterBase, type SelectOption } from '@/shared/types';
+import { productApi } from '../api';
 
 export interface ProductItemsFilter extends ItemsFilterBase {
   pageNumber: number;
@@ -24,7 +25,7 @@ const initialState: ProductsState = {
   },
 };
 
-const productSlice = createSlice({
+const slice = createSlice({
   name: 'products',
   initialState,
   reducers: {
@@ -78,4 +79,8 @@ const productSlice = createSlice({
       }),
 });
 
-export const { actions, reducer } = productSlice;
+declare module '@/shared/store/rootReducer' {
+  interface LazyLoadedSlices extends WithSlice<typeof slice> {}
+}
+
+export const { actions, reducer, selectSlice: selectProducts } = slice.injectInto(rootReducer);

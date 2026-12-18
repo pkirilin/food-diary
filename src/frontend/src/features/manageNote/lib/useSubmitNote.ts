@@ -1,5 +1,5 @@
-import { useAppDispatch } from '@/app/store';
 import { noteApi, type NoteRequestBody } from '@/entities/note';
+import { useAppDispatch } from '@/shared/store';
 import { actions, type NoteFormValuesProduct, type NoteFormValues } from '../model';
 import { type OnSubmitNoteFn } from '../ui/NoteForm';
 
