@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - Dependency security & frontend verification
+
+### Changed
+
+- Frontend linting now enforces layer and slice import boundaries and prevents production code from importing test helpers
+- Local development and CI now share verification commands for dependency installs, linting, builds, type checks and frontend tests
+- Updated Terser and other frontend build dependencies
+
+### Security
+
+- Updated Vite, cross-spawn, tar and lint dependencies to address dependency security alerts
+
 ## [0.11.0] - Multi-item food logging
 
 ### Added
